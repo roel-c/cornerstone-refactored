@@ -1,0 +1,202 @@
+// =============================================================================
+// SALE BADGES
+// Replaces layouts/products/_productSaleBadges.scss with design tokens
+// stencilColor() functions are kept — they are interpolated by the Stencil
+// compiler and don't depend on Citadel/Foundation.
+// =============================================================================
+
+@mixin setFlagColors($badge-color, $text-color) {
+    background: stencilColor($badge-color);
+    color: stencilColor($text-color);
+}
+
+// Burst badge
+// ---------------------------------------------------------------------------
+
+%base-flag-star {
+    content: "";
+    display: block;
+    height: 3.125rem;
+    left: 0;
+    overflow: visible;
+    position: absolute;
+    top: 0;
+    transform: scaleX(1) scaleY(1) scaleZ(1);
+    transform-origin: 50% 50% 0;
+    transition: background-color 800ms ease;
+    width: 3.125rem;
+    z-index: 1;
+
+    &::before {
+        transform: rotateZ(30deg) scaleX(1) scaleY(1) scaleZ(1);
+    }
+
+    &::after {
+        transform: rotateZ(60deg) scaleX(1) scaleY(1) scaleZ(1);
+    }
+}
+
+.sale-flag-star,
+.sale-flag-star::before,
+.sale-flag-star::after {
+    @extend %base-flag-star;
+    background: stencilColor("color_badge_product_sale_badges");
+}
+
+.sold-out-flag-star,
+.sold-out-flag-star::before,
+.sold-out-flag-star::after {
+    @extend %base-flag-star;
+    background: stencilColor("color_badge_product_sold_out_badges");
+}
+
+.starwrap {
+    height: 3.125rem;
+    left: 12px;
+    position: absolute;
+    top: 12px;
+    width: 3.125rem;
+}
+
+.listItem-figure {
+    .starwrap {
+        transform: scale(0.7);
+
+        @media (min-width: 541px) {
+            top: 0;
+            transform: scale(0.6);
+        }
+
+        @media (min-width: 801px) {
+            top: 10px;
+            transform: scale(0.7);
+        }
+    }
+}
+
+%base-text-burst {
+    font-weight: var(--font-weight-semibold);
+    line-height: 0.9375rem;
+    position: absolute;
+    text-align: center;
+    top: 20%;
+    width: 3.125rem;
+    z-index: 3;
+}
+
+.sale-text-burst {
+    @extend %base-text-burst;
+    color: stencilColor("color_text_product_sale_badges");
+}
+
+.sold-out-text-burst {
+    @extend %base-text-burst;
+    color: stencilColor("color_text_product_sold_out_badges");
+}
+
+.product:hover .starwrap {
+    .sale-flag-star,
+    .sale-flag-star::before,
+    .sale-flag-star::after {
+        background: stencilColor("color_hover_product_sale_badges");
+    }
+
+    .sold-out-flag-star,
+    .sold-out-flag-star::before,
+    .sold-out-flag-star::after {
+        background: stencilColor("color_hover_product_sold_out_badges");
+    }
+}
+
+// Top-left badge
+// ---------------------------------------------------------------------------
+
+%base-flag-side {
+    border-radius: 0 50px 50px 0;
+    font-size: 15px;
+    font-weight: 700;
+    height: 1.25rem;
+    line-height: 1rem;
+    padding-left: 0.35rem;
+    padding-right: 0.5rem;
+    padding-top: 0.065rem;
+    position: absolute;
+    transition: background-color 800ms ease;
+    z-index: 1;
+}
+
+.sale-flag-side {
+    @extend %base-flag-side;
+    @include setFlagColors("color_badge_product_sale_badges", "color_text_product_sale_badges");
+}
+
+.sold-out-flag-side {
+    @extend %base-flag-side;
+    @include setFlagColors("color_badge_product_sold_out_badges", "color_text_product_sold_out_badges");
+}
+
+.product:hover .sale-flag-side {
+    background: stencilColor("color_hover_product_sale_badges");
+}
+
+.product:hover .sold-out-flag-side {
+    background: stencilColor("color_hover_product_sold_out_badges");
+}
+
+// Sash badge
+// ---------------------------------------------------------------------------
+
+%base-flag-sash {
+    font-size: 15px;
+    font-weight: 700;
+    height: 1.25rem;
+    left: -25px;
+    line-height: 1rem;
+    padding-top: 0.065rem;
+    position: absolute;
+    text-align: center;
+    top: 25px;
+    transform: rotate(-45deg);
+    transition: background-color 800ms ease;
+    width: 7.4375rem;
+    z-index: 1;
+}
+
+.sale-flag-sash {
+    @extend %base-flag-sash;
+    @include setFlagColors("color_badge_product_sale_badges", "color_text_product_sale_badges");
+}
+
+.sold-out-flag-sash {
+    @extend %base-flag-sash;
+    @include setFlagColors("color_badge_product_sold_out_badges", "color_text_product_sold_out_badges");
+}
+
+.listItem-figure {
+    .sale-flag-sash,
+    .sold-out-flag-sash {
+        top: 24px;
+
+        @media (min-width: 541px) {
+            left: -20px;
+            top: 19px;
+        }
+
+        @media (min-width: 801px) {
+            left: -15px;
+            top: 24px;
+        }
+    }
+}
+
+.product:hover .sale-flag-sash {
+    background: stencilColor("color_hover_product_sale_badges");
+}
+
+.product:hover .sold-out-flag-sash {
+    background: stencilColor("color_hover_product_sold_out_badges");
+}
+
+.product {
+    overflow: hidden;
+}

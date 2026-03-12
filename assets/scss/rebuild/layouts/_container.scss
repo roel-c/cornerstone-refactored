@@ -1,0 +1,9 @@
+// =============================================================================
+// CONTAINER
+// Content wrapper — max-width, padding
+// =============================================================================
+
+.container--fluid {
+    width: 100%;
+    padding-inline: var(--container-padding);
+}

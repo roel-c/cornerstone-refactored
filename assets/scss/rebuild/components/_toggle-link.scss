@@ -1,0 +1,79 @@
+// =============================================================================
+// TOGGLE LINK
+// Replaces stencil/toggleLink with design tokens
+// =============================================================================
+
+$toggle-spacing: 1.5rem;
+
+.toggle {
+    border-top: var(--border-width) solid var(--color-border);
+    margin-bottom: $toggle-spacing;
+
+    &:last-of-type {
+        margin-bottom: $toggle-spacing * 2;
+    }
+}
+
+.toggle-title {
+    margin-bottom: $toggle-spacing;
+}
+
+.toggleLink {
+    color: var(--color-text-muted);
+
+    &:hover {
+        color: var(--color-link-hover);
+    }
+
+    .toggle-title & {
+        float: right;
+        line-height: 24px;
+    }
+}
+
+.toggleLink-text {
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+}
+
+.toggleLink-text--off {
+    display: inline-block;
+
+    .toggleLink.is-open & {
+        display: none;
+    }
+}
+
+.toggleLink-text--on {
+    display: none;
+
+    .toggleLink.is-open & {
+        display: inline-block;
+    }
+}
+
+svg.icon.toggleLink-text--off {
+    display: inline-block;
+
+    .toggleLink.is-open &,
+    .is-open > & {
+        display: none;
+    }
+}
+
+svg.icon.toggleLink-text--on {
+    display: none;
+
+    .toggleLink.is-open &,
+    .is-open > & {
+        display: inline-block;
+    }
+}
+
+.toggle-content {
+    display: none;
+
+    &.is-open {
+        display: block;
+    }
+}

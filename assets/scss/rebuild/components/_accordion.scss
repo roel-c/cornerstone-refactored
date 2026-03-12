@@ -1,0 +1,81 @@
+// =============================================================================
+// ACCORDION
+// Foundation accordion — .accordion, .accordion-navigation, .accordion-content, .is-active
+// =============================================================================
+
+.accordion {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.accordion-block {
+    border-bottom: var(--border-width) solid var(--color-border);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.accordion-navigation {
+    display: block;
+    width: 100%;
+    padding: var(--space-4);
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text);
+    background: var(--color-body-bg);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+
+    &:hover {
+        background: var(--color-surface);
+    }
+
+    &.is-active {
+        background: var(--color-surface);
+    }
+}
+
+.accordion-content {
+    display: none;
+    padding: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+
+    &.is-active,
+    &.is-open {
+        display: block;
+    }
+}
+
+// Accordion heading — wraps the navigation button (often an h2 in faceted search).
+// Reset heading defaults so font size is controlled by the button, not the h-tag.
+.accordion-heading {
+    font-size: var(--font-size-base);
+    margin: 0;
+    line-height: 1;
+    border-bottom: var(--border-width) solid var(--color-border);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.accordion-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-heading);
+}
+
+.accordion--navList {
+    @extend .accordion;
+}
+
+// Sidebar blocks
+.sidebarBlock-heading {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-heading);
+    margin-top: 0;
+    margin-bottom: var(--space-3);
+    text-transform: none;
+}

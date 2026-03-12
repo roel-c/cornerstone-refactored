@@ -1,0 +1,108 @@
+// =============================================================================
+// REBUILD — Cornerstone theme architecture
+//
+// This is the SOLE stylesheet. All legacy Foundation/Citadel/Stencil imports
+// have been removed. theme.scss imports only this file + custom/custom.
+//
+// ARCHITECTURE
+// ─────────────────────────────────────────────────────────────────────────────
+//   1. Base layer:   _reset, _tokens, _utilities, _grid, _typography,
+//                    _forms, _buttons
+//   2. Mobile:       _mobile (consolidated single @media block)
+//   3. Components:   components/* (one file per UI component)
+//   4. Layouts:      layouts/* (page-level containers)
+//   5. Performance:  _performance (content-visibility hints for below-fold)
+//   6. Overrides:    _foundation-neutralize (optional; for platform-injected styles)
+//
+// PAGE BUILDER CONNECTIVITY
+// ─────────────────────────────────────────────────────────────────────────────
+//   All Page Builder settings flow through _tokens.scss as CSS custom properties.
+//   Stencil compiler built-ins (stencilColor, stencilFontFamily, stencilFontWeight,
+//   stencilString, stencilNumber) are called directly — no legacy import required.
+//
+//   To add a new Page Builder setting:
+//   1. Add the key to config.json
+//   2. Add a --token in _tokens.scss: --my-token: #{stencilColor("my-key")};
+//   3. Use var(--my-token) in the relevant component file
+//
+// RULES FOR CONTRIBUTORS
+// ─────────────────────────────────────────────────────────────────────────────
+//   - Colors: always use var(--token) from _tokens.scss, never hardcode hex
+//   - Spacing: use var(--space-*) tokens, never hardcode rem/px
+//   - Font weight: use var(--font-weight-body/heading/semibold)
+//   - Font size: use var(--font-size-*) tokens
+//   - Borders: use var(--border-width), var(--color-border), var(--radius-*)
+//   - Breakpoints: 360px (narrow), 541px (tablet), 801px (desktop), 1025px (wide)
+//   - !important: only in _utilities.scss (visibility helpers) or _foundation-neutralize if needed
+//   - Form options: single source of truth in components/_citadel-forms.scss
+//   - Swatch sizes: single source of truth in components/_swatch.scss
+// =============================================================================
+
+@import "reset";
+@import "tokens";
+@import "utilities";
+@import "grid";
+@import "typography";
+@import "forms";
+@import "buttons";
+
+// Mobile optimizations
+@import "mobile";
+
+// Components
+@import "components/modal";
+@import "components/tabs";
+@import "components/accordion";
+@import "components/carousel";
+@import "components/header";
+@import "components/footer";
+@import "components/product-card";
+@import "components/product-view";
+@import "components/product-grid";
+@import "components/cart";
+@import "components/faceted-search";
+@import "components/breadcrumbs";
+@import "components/pagination";
+@import "components/alerts";
+@import "components/account";
+@import "components/blog";
+@import "components/sale-badges";
+@import "components/swatch";
+@import "components/micro";
+@import "components/tags";
+@import "components/social-links";
+@import "components/blocker";
+@import "components/toggle-link";
+@import "components/banners";
+@import "components/write-review";
+@import "components/product-reviews";
+@import "components/compare";
+@import "components/address-box";
+@import "components/login";
+@import "components/search";
+@import "components/wishlists";
+@import "components/add-return";
+@import "components/video-gallery";
+@import "components/payment-methods";
+@import "components/global";
+@import "components/tables";
+@import "components/panels";
+@import "components/inline-list";
+@import "components/loading";
+@import "components/icons";
+@import "components/action-bar";
+@import "components/nav";
+@import "components/citadel-forms";
+
+// Layouts
+@import "layouts/container";
+@import "layouts/page";
+@import "layouts/sidebar";
+@import "layouts/brands";
+@import "layouts/product-list";
+
+// Performance
+@import "performance";
+
+// Optional overrides (e.g. platform-injected styles) — keep last if used
+@import "foundation-neutralize";

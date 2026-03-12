@@ -1,0 +1,187 @@
+// =============================================================================
+// BUTTONS
+// Stock JS targets #form-action-addToCart, .button, .button--primary
+// =============================================================================
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    text-decoration: none;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition-fast),
+                color var(--transition-fast),
+                border-color var(--transition-fast),
+                box-shadow var(--transition-fast);
+
+    + .button {
+        margin-left: var(--space-2);
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--color-primary);
+    }
+
+    &:disabled,
+    &[disabled] {
+        background: var(--button-disabled-bg);
+        color: var(--button-disabled-color);
+        border-color: var(--button-disabled-border);
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    &--icon {
+        svg { fill: var(--button-icon-svg-color); }
+
+        &:hover svg { fill: var(--button-icon-svg-color); }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Primary — filled button (Add to Cart, Checkout, Save, etc.)
+// ---------------------------------------------------------------------------
+.button--primary {
+    background: var(--button-primary-bg);
+    color: var(--button-primary-color);
+    border-color: var(--button-primary-bg);
+
+    &:hover {
+        background: var(--button-primary-hover-bg);
+        color: var(--button-primary-hover-color);
+        border-color: var(--button-primary-hover-bg);
+    }
+
+    &:active {
+        background: var(--button-primary-active-bg);
+        color: var(--button-primary-active-color);
+        border-color: var(--button-primary-active-bg);
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--button-primary-color);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Secondary / Default — outline button
+// ---------------------------------------------------------------------------
+.button--secondary,
+.button--default {
+    background: transparent;
+    color: var(--button-default-color);
+    border-color: var(--button-default-border);
+
+    &:hover {
+        color: var(--button-default-hover);
+        border-color: var(--button-default-border-hover);
+        background: var(--color-surface);
+    }
+
+    &:active {
+        color: var(--button-default-active);
+        border-color: var(--button-default-border-active);
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--button-default-border-hover);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Action — identical to secondary (used in mini-cart, etc.)
+// ---------------------------------------------------------------------------
+.button--action {
+    background: transparent;
+    color: var(--button-default-color);
+    border-color: var(--button-default-border);
+
+    &:hover {
+        color: var(--button-default-hover);
+        border-color: var(--button-default-border-hover);
+        background: var(--color-surface);
+    }
+
+    &:active {
+        color: var(--button-default-active);
+        border-color: var(--button-default-border-active);
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--button-default-border-hover);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Tertiary — ghost / text button
+// ---------------------------------------------------------------------------
+.button--tertiary {
+    background: transparent;
+    color: var(--color-text-muted);
+    border-color: transparent;
+
+    &:hover {
+        color: var(--color-text);
+        background: var(--color-surface);
+    }
+
+    &:active {
+        color: var(--color-text);
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px var(--color-border);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Size variants
+// ---------------------------------------------------------------------------
+.button--small {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-size-xs);
+}
+
+.button--large {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--font-size-lg);
+}
+
+.button--tiny {
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.6875rem;
+}
+
+// ---------------------------------------------------------------------------
+// Layout variants
+// ---------------------------------------------------------------------------
+.button--slab {
+    display: block;
+    width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// Add to Cart — inherits primary
+// ---------------------------------------------------------------------------
+#form-action-addToCart {
+    @extend .button;
+    @extend .button--primary;
+}

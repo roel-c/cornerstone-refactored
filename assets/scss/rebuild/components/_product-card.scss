@@ -1,0 +1,166 @@
+// =============================================================================
+// PRODUCT CARD
+// Replaces citadel/cards with design tokens
+// =============================================================================
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-body-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: box-shadow var(--transition-base);
+
+    &:hover,
+    &:focus-within {
+        box-shadow: var(--shadow-md);
+    }
+}
+
+// Inset so product image isn’t flush with card edges (homepage, category, search, etc.)
+.card-figure {
+    position: relative;
+    overflow: hidden;
+    padding: var(--card-figure-inset) var(--card-figure-inset) 0;
+    flex-shrink: 0;
+
+    &__link {
+        display: block;
+        position: relative;
+    }
+}
+
+// Fixed aspect ratio for uniform card image heights.
+// The lazy-loaded-padding mixin may add inline padding-bottom; this
+// fallback ensures a consistent 1:1 ratio when it doesn't.
+.card-img-container {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: inherit;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.card-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: contain;
+}
+
+.card-figcaption {
+    display: none;
+    margin: 0;
+
+    @media (min-width: 801px) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(255, 255, 255, 0.85);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition-base);
+    }
+
+    .card:hover &,
+    .card:focus-within & {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.card-figcaption-body {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: var(--space-3);
+}
+
+.card-figcaption-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--card-figcaption-button-color);
+    background: var(--card-figcaption-button-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition-fast), color var(--transition-fast),
+                border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+    &:hover {
+        background: var(--button-primary-hover-bg);
+        color: var(--button-primary-hover-color);
+        border-color: var(--button-primary-hover-bg);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        background: var(--button-primary-active-bg);
+        color: var(--button-primary-active-color);
+    }
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-4);
+    min-width: 0;
+}
+
+.card-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.3;
+    margin-bottom: var(--space-2);
+    overflow-wrap: break-word;
+    min-width: 0;
+
+    > a {
+        color: var(--card-title-color);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+
+        &:hover {
+            color: var(--card-title-color-hover);
+        }
+    }
+}
+
+.card-text {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin-top: auto;
+    overflow-wrap: break-word;
+}
+
+.card--alternate {
+    background: var(--color-surface);
+    border: none;
+
+    .card-body {
+        text-align: center;
+    }
+}

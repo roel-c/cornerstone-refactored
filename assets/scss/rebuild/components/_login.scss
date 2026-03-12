@@ -1,0 +1,47 @@
+// =============================================================================
+// LOGIN
+// Replaces stencil/_login.scss with CSS Grid
+// =============================================================================
+
+.login {
+    margin: 2rem auto 4rem;
+    max-width: 56.25rem;
+}
+
+.login-row {
+    @media (min-width: 801px) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-6);
+        margin-top: 4rem;
+    }
+}
+
+.login-form {
+    margin-bottom: var(--space-6);
+
+    @media (min-width: 801px) {
+        margin-bottom: 0;
+        margin-top: 2rem;
+    }
+}
+
+.new-customer {
+    margin-bottom: var(--space-6);
+
+    @media (min-width: 801px) {
+        margin-bottom: 0;
+    }
+}
+
+.new-customer-intro {
+    margin-bottom: 0;
+}
+
+.new-customer-fact-list {
+    margin-left: 2rem;
+}
+
+.new-customer-fact {
+    padding-left: var(--space-2);
+}

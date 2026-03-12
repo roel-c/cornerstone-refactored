@@ -1,0 +1,479 @@
+// =============================================================================
+// PRODUCT VIEW (PDP)
+// Replaces stencil/productView + layouts/products/productView with design tokens
+// =============================================================================
+
+.productView {
+    margin-left: 0;
+    margin-right: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-5);
+
+    @media (min-width: 801px) {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-5) var(--space-6);
+        align-items: start;
+    }
+}
+
+// Images pin to column 1, spanning both detail rows on desktop
+.productView-images {
+    width: auto;
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+
+    @media (min-width: 801px) {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        position: sticky;
+        top: var(--space-4);
+    }
+}
+
+// Both .productView-details sections stack in column 2
+.productView-details,
+.productView-description {
+    width: auto;
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.productView-details {
+    min-width: 0;
+
+    @media (min-width: 801px) {
+        grid-column: 2;
+    }
+}
+
+.productView--quickView {
+    @media (min-width: 801px) {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+    }
+}
+
+// Images
+// ---------------------------------------------------------------------------
+
+.productView-images {
+    position: relative;
+}
+
+.productView-image {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+}
+
+.productView-img-container {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    aspect-ratio: 4 / 3;
+
+    @media (min-width: 541px) {
+        aspect-ratio: 1 / 1;
+    }
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+
+        @media (min-width: 801px) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            padding: var(--space-4);
+        }
+    }
+}
+
+// Hover-zoom overlay — created by JS (image-gallery.js setImageZoom)
+// Hidden by default; only becomes visible on mouseenter via .is-zooming
+.productView-zoomImage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(2);
+    transform-origin: center center;
+    transition: opacity var(--transition-fast);
+
+    &.is-zooming {
+        opacity: 1;
+    }
+}
+
+.productView-thumbnails {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    list-style: none;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.productView-thumbnail {
+    flex: 0 0 auto;
+}
+
+.productView-thumbnail-link {
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color var(--transition-fast);
+
+    &:hover,
+    &.is-active {
+        border-color: var(--color-primary);
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+// Details
+// ---------------------------------------------------------------------------
+
+.productView-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.productView-product {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.productView-title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-heading);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.productView-brand {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    a {
+        color: var(--color-text-muted);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+
+        &:hover {
+            color: var(--color-link);
+        }
+    }
+}
+
+.productView-price {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-heading);
+
+    .price-section--saving {
+        color: var(--color-success);
+        font-size: var(--font-size-sm);
+        font-weight: 400;
+    }
+}
+
+.productView-reviewLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-link);
+    }
+
+    &--new {
+        font-weight: var(--font-weight-semibold);
+    }
+}
+
+.productView-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--font-size-sm);
+
+    // Hidden dt/dd pairs (e.g. UPC when empty) must not occupy grid cells
+    [style*="display: none"],
+    [style*="display:none"] {
+        display: none !important;
+
+        + .productView-info-value {
+            display: none !important;
+        }
+    }
+}
+
+.productView-info-name {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+}
+
+.productView-info-value {
+    color: var(--color-text);
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.productView-info-bulkPricing {
+    grid-column: 1 / -1;
+}
+
+// Options
+// ---------------------------------------------------------------------------
+
+.productView-options {
+    font-size: var(--font-size-base);
+
+    .form-field {
+        margin-bottom: var(--space-3);
+    }
+}
+
+// Vertical list at all breakpoints (same easy-to-read list as mobile, at desktop scale)
+.productOptions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--font-size-base);
+}
+
+.productOptions-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+// Constrain option image so modifier list items align and scale on mobile
+.productOptions-list-item-figure {
+    flex-shrink: 0;
+    width: 2.5rem;
+    margin: 0;
+}
+
+.productOptions-list-item-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.productOptions-list-item-content {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow-wrap: break-word;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    .form-label {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+}
+
+.add-to-cart-wrapper {
+    margin-top: var(--space-2);
+}
+
+.add-to-cart-buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.add-to-cart-wallet-buttons {
+    margin-top: var(--space-3);
+}
+
+// Share
+// ---------------------------------------------------------------------------
+
+.shareProduct {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+}
+
+// Quantity stepper
+// ---------------------------------------------------------------------------
+
+.form-field--increments {
+    margin-bottom: var(--space-4);
+}
+
+.form-increment {
+    display: inline-flex;
+    align-items: center;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    .button--icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: var(--color-surface);
+        color: var(--color-text);
+        cursor: pointer;
+        transition: background var(--transition-fast);
+
+        &:hover:not(:disabled) {
+            background: var(--color-border);
+        }
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+            fill: currentColor;
+        }
+    }
+
+    .form-input--incrementTotal {
+        width: 3.5rem;
+        height: 2.5rem;
+        text-align: center;
+        border: none;
+        border-left: var(--border-width) solid var(--color-border);
+        border-right: var(--border-width) solid var(--color-border);
+        border-radius: 0;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-semibold);
+        padding: 0;
+        -moz-appearance: textfield;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            appearance: none;
+            margin: 0;
+        }
+    }
+}
+
+// Wishlist / Dropdown menu
+// ---------------------------------------------------------------------------
+
+.dropdown-menu-button {
+    position: relative;
+
+    .icon {
+        margin-left: var(--space-1);
+        transition: transform var(--transition-fast);
+    }
+
+    &[aria-expanded="true"] .icon {
+        transform: rotate(180deg);
+    }
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    z-index: var(--z-dropdown);
+    min-width: 12rem;
+    margin-top: var(--space-1);
+    padding: var(--space-2) 0;
+    list-style: none;
+    background: var(--color-body-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+
+    &[aria-hidden="false"],
+    &.is-open {
+        display: block;
+    }
+
+    li {
+        margin: 0;
+    }
+
+    .button,
+    a {
+        display: block;
+        width: 100%;
+        padding: var(--space-2) var(--space-4);
+        text-align: left;
+        font-size: var(--font-size-sm);
+        color: var(--color-text);
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        cursor: pointer;
+        transition: background var(--transition-fast);
+
+        &:hover {
+            background: var(--color-surface);
+        }
+    }
+}
+
+.form-wishlist {
+    position: relative;
+    display: inline-block;
+}
+
+// Description
+// ---------------------------------------------------------------------------
+
+.productView-description {
+    margin-top: var(--space-4);
+
+    @media (min-width: 801px) {
+        grid-column: 1 / -1;
+    }
+}

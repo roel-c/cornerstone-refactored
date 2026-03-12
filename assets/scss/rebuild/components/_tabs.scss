@@ -1,0 +1,48 @@
+// =============================================================================
+// TABS
+// Foundation tabs — .tabs, .tabs-nav, .tab, .tab-content, .is-active
+// =============================================================================
+
+.tabs {
+    margin-bottom: var(--space-5);
+}
+
+.tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+    margin-bottom: var(--space-4);
+}
+
+.tab {
+    padding: var(--space-2) var(--space-4);
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-text);
+    }
+
+    &.is-active {
+        color: var(--color-link);
+        border-bottom-color: var(--color-link);
+    }
+}
+
+.tab-content {
+    display: none;
+
+    &.is-active {
+        display: block;
+    }
+}
+
+.tab-content-panel {
+    padding: var(--space-4) 0;
+}

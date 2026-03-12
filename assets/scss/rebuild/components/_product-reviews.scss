@@ -1,0 +1,50 @@
+// =============================================================================
+// PRODUCT REVIEWS
+// Replaces stencil/productReviews with CSS Grid
+// =============================================================================
+
+.productReviews-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: 1fr;
+
+    @media (min-width: 801px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1025px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.productReview {
+    font-size: var(--font-size-base);
+}
+
+.productReview-title {
+    margin: 0;
+    text-transform: none;
+}
+
+.productReview-author {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+}
+
+.productReview-rating {
+    display: inline-block;
+    margin-bottom: var(--space-1);
+}
+
+.productReview-ratingNumber {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

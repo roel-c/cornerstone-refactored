@@ -1,0 +1,78 @@
+// =============================================================================
+// PAGE LAYOUT
+// Replaces layouts/body/_body.scss (which used Foundation grid-row / grid-column)
+// =============================================================================
+
+// Body spacing — offsets the fixed mobile header
+.body {
+    margin-bottom: var(--space-8);
+    margin-top: var(--space-4);
+
+    @media (min-width: 801px) {
+        margin-top: var(--space-6);
+    }
+}
+
+.page {
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+    max-width: none;
+    padding: var(--space-5) 0;
+
+    @media (min-width: 801px) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--grid-gap);
+    }
+}
+
+.page-content,
+.page-content--full {
+    width: auto;
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.page-sidebar {
+    width: auto;
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: var(--space-5);
+
+    @media (min-width: 801px) {
+        width: var(--sidebar-width);
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+}
+
+.page-sidebar + .page-content {
+    width: auto;
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+.page-content--centered {
+    max-width: 50rem;
+    margin-inline: auto;
+}
+
+.page-content--textCenter {
+    text-align: center;
+}
+
+.page-region {
+    width: 100%;
+
+    @media (min-width: 801px) {
+        flex-basis: 100%;
+    }
+}

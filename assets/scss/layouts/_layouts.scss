@@ -1,0 +1,54 @@
+// =============================================================================
+// LAYOUTS
+// =============================================================================
+// NOTE: Imports replaced by the rebuild layer are commented out.
+// The rebuild's _foundation-neutralize.scss + component SCSS files handle these.
+
+// Global layouts
+// -----------------------------------------------------------------------------
+
+// Header — REPLACED by rebuild/components/_header.scss
+// @import "header/header";
+
+// Page (body, page-content, page-sidebar) — REPLACED by rebuild/layouts/_page.scss
+// @import "body/body";
+
+// Footer — REPLACED by rebuild/components/_footer.scss
+// @import "footer/footer";
+
+// Container — REPLACED by rebuild/_grid.scss + _foundation-neutralize.scss
+// @import "container/container";
+
+
+// Page content layouts
+// -----------------------------------------------------------------------------
+
+// Blog — REPLACED by rebuild/components/_blog.scss
+// @import "blog/blog";
+
+// Sidebar blocks — REPLACED by rebuild/layouts/_sidebar.scss
+// @import "sidebar/block";
+
+// Brand grid — REPLACED by rebuild/layouts/_brands.scss
+// @import "brands/brandGrid";
+
+// Brand product list — REPLACED by rebuild/layouts/_brands.scss
+// @import "brands/brand";
+
+// Product grid — REPLACED by rebuild/components/_product-grid.scss
+// @import "products/productGrid";
+
+// Product list — REPLACED by rebuild/layouts/_product-list.scss
+// @import "products/productList";
+
+// Product view — REPLACED by rebuild/components/_product-view.scss
+// @import "products/productView";
+
+// Product Sale Badges — REPLACED by rebuild/components/_sale-badges.scss
+// @import "products/productSaleBadges";
+
+// Product Swatch — REPLACED by rebuild/components/_swatch.scss
+// @import "products/productSwatch";
+
+// Account — REPLACED by rebuild/components/_account.scss
+// @import "account/account";

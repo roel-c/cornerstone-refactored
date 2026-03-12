@@ -1,0 +1,175 @@
+// =============================================================================
+// COMPONENTS
+// =============================================================================
+
+
+// Foundation components
+// -----------------------------------------------------------------------------
+// NOTE: Components replaced by the rebuild layer are commented out.
+
+// Global — REPLACED by rebuild/components/_global.scss
+// @import "foundation/global/component";
+
+// Typography — REPLACED by rebuild/_typography.scss + _foundation-neutralize.scss
+// @import "foundation/type/component";
+
+// Forms — REMOVED: rebuild/_forms.scss covers .form-select, .form-label, .form-label--inlineSmall
+// @import "foundation/forms/component";
+
+// Tables — REPLACED by rebuild/components/_tables.scss
+// @import "foundation/tables/component";
+
+// Dropdown — REMOVED: rebuild handles dropdowns + _foundation-neutralize.scss overrides left:-9999px
+// @import "foundation/dropdown/component";
+
+// Reveal Modal — REPLACED by rebuild/components/_modal.scss (native <dialog>)
+// @import "foundation/modal/component";
+
+// Breadcrumbs — REPLACED by rebuild/components/_breadcrumbs.scss
+// @import "foundation/breadcrumbs/component";
+
+// Panels — REPLACED by rebuild/components/_panels.scss
+// @import "foundation/panels/component";
+
+// Pagination — REPLACED by rebuild/components/_pagination.scss
+// @import "foundation/pagination/component";
+
+// Buttons — REMOVED: rebuild/_buttons.scss (Citadel base still provides Foundation button mixins)
+// @import "foundation/buttons/component";
+
+// Tabs — REPLACED by rebuild/components/_tabs.scss
+// @import "foundation/tabs/component";
+
+// Accordion — REPLACED by rebuild/components/_accordion.scss
+// @import "foundation/accordion/component";
+
+// Inline List — REPLACED by rebuild/components/_inline-list.scss
+// @import "foundation/inlineList/component";
+
+// Alerts — REPLACED by rebuild/components/_alerts.scss
+// @import "foundation/alerts/component";
+
+// Lazy Load — REMOVED (mixins only, no consumers remain)
+// @import "foundation/lazyLoad/component";
+
+
+// Citadel components
+// -----------------------------------------------------------------------------
+
+// Forms — REPLACED by rebuild/components/_citadel-forms.scss
+// @import "citadel/forms/component";
+
+// Cards — REPLACED by rebuild/components/_product-card.scss
+// @import "citadel/cards/component";
+
+// Nav — REPLACED by rebuild/components/_nav.scss
+// @import "citadel/nav/nav";
+
+// Overlay — REPLACED by rebuild/components/_loading.scss
+// @import "citadel/loading/component";
+
+// Icons — REPLACED by rebuild/components/_icons.scss
+// @import "citadel/icons/icons";
+
+// Action bar — REPLACED by rebuild/components/_action-bar.scss
+// @import "citadel/actionBar/component";
+
+
+// Stencil components
+// -----------------------------------------------------------------------------
+
+// Ribbon — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/ribbon/component";
+
+// User Navigation — REPLACED by rebuild/components/_header.scss
+// @import "stencil/navUser/component";
+
+// Pages Navigation — REPLACED by rebuild/components/_header.scss
+// @import "stencil/navPages/component";
+
+// Tags — REPLACED by rebuild/components/_tags.scss
+// @import "stencil/tags/component";
+
+// Social Links — REPLACED by rebuild/components/_social-links.scss
+// @import "stencil/socialLinks/component";
+
+// Hero Carousel — REPLACED by rebuild/components/_carousel.scss + _foundation-neutralize.scss
+// @import "stencil/heroCarousel/component";
+
+// Write a Review — REPLACED by rebuild/components/_write-review.scss
+// @import "stencil/writeReview/component";
+
+// Add Return — REPLACED by rebuild/components/_add-return.scss
+// @import "stencil/addReturn/component";
+
+// Product Carousel — REPLACED by rebuild/components/_carousel.scss
+// @import "stencil/productCarousel/component";
+
+// Quick View — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/quickView/component";
+
+// Product Reviews — REPLACED by rebuild/components/_product-reviews.scss
+// @import "stencil/productReviews/component";
+
+// Product View — REPLACED by rebuild/components/_product-view.scss
+// @import "stencil/productView/component";
+
+// Price — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/price/component";
+
+// Compare — REPLACED by rebuild/components/_compare.scss
+// @import "stencil/compare/component";
+
+// Blocker — REPLACED by rebuild/components/_blocker.scss
+// @import "stencil/blocker/component";
+
+// Text Truncate — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/textTruncate/component";
+
+// Toggle Link — REPLACED by rebuild/components/_toggle-link.scss
+// @import "stencil/toggleLink/component";
+
+// Faceted Search — REPLACED by rebuild/components/_faceted-search.scss
+// @import "stencil/facetedSearch/component";
+
+// Banners — REPLACED by rebuild/components/_banners.scss
+// @import "stencil/banners/component";
+
+// Facet Label — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/facetLabel/component";
+
+// Cart — REPLACED by rebuild/components/_cart.scss
+// @import "stencil/cart/component";
+
+// Address Box — REPLACED by rebuild/components/_address-box.scss
+// @import "stencil/addressBox/component";
+
+// videosViewer — REPLACED by rebuild/components/_video-gallery.scss
+// @import "stencil/videoGallery/component";
+
+// Preview Cart — REPLACED by rebuild/components/_cart.scss
+// @import "stencil/previewCart/component";
+
+// Login — REPLACED by rebuild/components/_login.scss
+// @import "stencil/login";
+
+// Search — REPLACED by rebuild/components/_search.scss
+// @import "stencil/search/search";
+
+// Account — REPLACED by rebuild/components/_account.scss
+// @import "stencil/account/account";
+
+// Wishlists — REPLACED by rebuild/components/_wishlists.scss
+// @import "stencil/wishlists";
+
+// Rating — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/rating/component";
+
+// Payment Methods — REPLACED by rebuild/components/_payment-methods.scss
+// @import "stencil/paymentMethods/component";
+
+// Categories — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/category/component";
+
+// Contact-Us Form — REPLACED by rebuild/components/_micro.scss
+// @import "stencil/contact/component";

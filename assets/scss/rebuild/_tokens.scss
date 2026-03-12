@@ -1,0 +1,206 @@
+// =============================================================================
+// DESIGN TOKENS
+// CSS custom properties mapped from config.json via Stencil's stencil*() functions
+// =============================================================================
+
+:root {
+    // -------------------------------------------------------------------------
+    // Colors — configurable via Page Builder
+    // -------------------------------------------------------------------------
+    --color-primary: #{stencilColor("color-primary")};
+    --color-primary-dark: #{stencilColor("color-primaryDark")};
+    --color-secondary: #{stencilColor("color-secondary")};
+    --color-body-bg: #{stencilColor("body-bg")};
+    --color-text: #{stencilColor("color-textBase")};
+    --color-text-hover: #{stencilColor("color-textBase--hover")};
+    --color-text-muted: #{stencilColor("color-textSecondary")};
+    --color-text-muted-hover: #{stencilColor("color-textSecondary--hover")};
+    --color-heading: #{stencilColor("color-textHeading")};
+    --color-link: #{stencilColor("color-textLink")};
+    --color-link-hover: #{stencilColor("color-textLink--hover")};
+    --color-link-active: #{stencilColor("color-textLink--active")};
+    --color-border: #{stencilColor("container-border-global-color-base")};
+    --color-surface: #{stencilColor("card--alternate-backgroundColor")};
+    --color-surface-fill: #{stencilColor("container-fill-base")};
+    --color-surface-dark: #{stencilColor("container-fill-dark")};
+    --color-error: #{stencilColor("color-error")};
+    --color-success: #{stencilColor("color-success")};
+    --color-warning: #{stencilColor("color-warning")};
+    --color-info: #{stencilColor("color-info")};
+    --color-icon: #{stencilColor("icon-color")};
+    --color-icon-hover: #{stencilColor("icon-color-hover")};
+    --color-storename: #{stencilColor("storeName-color")};
+
+    // Header & Footer
+    --header-bg: #{stencilColor("header-backgroundColor")};
+    --footer-bg: #{stencilColor("footer-backgroundColor")};
+
+    // Navigation — pages
+    --nav-color: #{stencilColor("navPages-color")};
+    --nav-color-hover: #{stencilColor("navPages-color-hover")};
+    --nav-submenu-bg: #{stencilColor("navPages-subMenu-backgroundColor")};
+    --nav-submenu-separator: #{stencilColor("navPages-subMenu-separatorColor")};
+
+    // Navigation — user (cart, account, search)
+    --navuser-color: #{stencilColor("navUser-color")};
+    --navuser-color-hover: #{stencilColor("navUser-color-hover")};
+    --navuser-dropdown-bg: #{stencilColor("navUser-dropdown-backgroundColor")};
+    --navuser-dropdown-border: #{stencilColor("navUser-dropdown-borderColor")};
+    --navuser-indicator-bg: #{stencilColor("navUser-indicator-backgroundColor")};
+
+    // Dropdowns
+    --dropdown-quicksearch-bg: #{stencilColor("dropdown--quickSearch-backgroundColor")};
+    --dropdown-wishlist-bg: #{stencilColor("dropdown--wishList-backgroundColor")};
+
+    // Product cards (image inset = padding between image and listing container edges; used site-wide)
+    --card-figure-inset: var(--space-3);
+    --card-title-color: #{stencilColor("card-title-color")};
+    --card-title-color-hover: #{stencilColor("card-title-color-hover")};
+    --card-figcaption-button-bg: #{stencilColor("card-figcaption-button-background")};
+    --card-figcaption-button-color: #{stencilColor("card-figcaption-button-color")};
+
+    // Carousel
+    --carousel-bg: #{stencilColor("carousel-bgColor")};
+    --carousel-arrow-color: #{stencilColor("carousel-arrow-color")};
+    --carousel-arrow-color-hover: #{stencilColor("carousel-arrow-color--hover")};
+    --carousel-arrow-bg: #{stencilColor("carousel-arrow-bgColor")};
+    --carousel-arrow-border: #{stencilColor("carousel-arrow-borderColor")};
+    --carousel-dot-color: #{stencilColor("carousel-dot-color")};
+    --carousel-dot-color-active: #{stencilColor("carousel-dot-color-active")};
+    --carousel-dot-bg: #{stencilColor("carousel-dot-bgColor")};
+    --carousel-description-color: #{stencilColor("carousel-description-color")};
+    --carousel-play-bg: #{stencilColor("carousel-play-pause-button-bgColor")};
+    --carousel-play-border: #{stencilColor("carousel-play-pause-button-borderColor")};
+    --carousel-play-color: #{stencilColor("carousel-play-pause-button-textColor")};
+    --carousel-play-color-hover: #{stencilColor("carousel-play-pause-button-textColor--hover")};
+
+    // Alerts & banners
+    --alert-bg: #{stencilColor("alert-backgroundColor")};
+    --alert-color: #{stencilColor("alert-color")};
+    --alert-color-alt: #{stencilColor("alert-color-alt")};
+    --banner-bg: #{stencilColor("banner--default-backgroundColor")};
+
+    // Labels
+    --label-bg: #{stencilColor("label-backgroundColor")};
+    --label-color: #{stencilColor("label-color")};
+
+    // Overlays & loading
+    --overlay-bg: #{stencilColor("overlay-backgroundColor")};
+    --loading-overlay-bg: #{stencilColor("loadingOverlay-backgroundColor")};
+
+    // -------------------------------------------------------------------------
+    // Button colors — primary
+    // -------------------------------------------------------------------------
+    --button-primary-bg: #{stencilColor("button--primary-backgroundColor")};
+    --button-primary-color: #{stencilColor("button--primary-color")};
+    --button-primary-hover-bg: #{stencilColor("button--primary-backgroundColorHover")};
+    --button-primary-hover-color: #{stencilColor("button--primary-colorHover")};
+    --button-primary-active-bg: #{stencilColor("button--primary-backgroundColorActive")};
+    --button-primary-active-color: #{stencilColor("button--primary-colorActive")};
+
+    // Button colors — default / secondary / action
+    --button-default-color: #{stencilColor("button--default-color")};
+    --button-default-hover: #{stencilColor("button--default-colorHover")};
+    --button-default-active: #{stencilColor("button--default-colorActive")};
+    --button-default-border: #{stencilColor("button--default-borderColor")};
+    --button-default-border-hover: #{stencilColor("button--default-borderColorHover")};
+    --button-default-border-active: #{stencilColor("button--default-borderColorActive")};
+
+    // Button — disabled
+    --button-disabled-bg: #{stencilColor("button--disabled-backgroundColor")};
+    --button-disabled-color: #{stencilColor("button--disabled-color")};
+    --button-disabled-border: #{stencilColor("button--disabled-borderColor")};
+
+    // Button — icon
+    --button-icon-svg-color: #{stencilColor("button--icon-svg-color")};
+
+    // -------------------------------------------------------------------------
+    // Form colors
+    // -------------------------------------------------------------------------
+    --input-border: #{stencilColor("input-border-color")};
+    --input-border-active: #{stencilColor("input-border-color-active")};
+    --input-bg: #{stencilColor("input-bg-color")};
+    --input-font-color: #{stencilColor("input-font-color")};
+    --input-disabled-bg: #{stencilColor("input-disabled-bg")};
+    --select-bg: #{stencilColor("select-bg-color")};
+    --select-arrow: #{stencilColor("select-arrow-color")};
+    --checkradio-bg: #{stencilColor("checkRadio-backgroundColor")};
+    --checkradio-border: #{stencilColor("checkRadio-borderColor")};
+
+    // -------------------------------------------------------------------------
+    // Typography — configurable via Page Builder font pickers
+    // -------------------------------------------------------------------------
+    --font-family-body: #{stencilFontFamily("body-font")}, system-ui, -apple-system, sans-serif;
+    --font-family-heading: #{stencilFontFamily("headings-font")}, system-ui, -apple-system, sans-serif;
+    --font-weight-body: #{stencilFontWeight("body-font")};
+    --font-weight-heading: #{stencilFontWeight("headings-font")};
+    --font-weight-semibold: 600;
+
+    // Typography — Page Builder configurable sizes
+    --font-size-root: #{stencilNumber("fontSize-root")}px;
+    --font-size-h1: #{stencilNumber("fontSize-h1")}px;
+    --font-size-h2: #{stencilNumber("fontSize-h2")}px;
+    --font-size-h3: #{stencilNumber("fontSize-h3")}px;
+    --font-size-h4: #{stencilNumber("fontSize-h4")}px;
+    --font-size-h5: #{stencilNumber("fontSize-h5")}px;
+    --font-size-h6: #{stencilNumber("fontSize-h6")}px;
+
+    // Fluid type scale (fallback, used when Page Builder sizes aren't applied)
+    --font-size-xs: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
+    --font-size-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+    --font-size-base: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+    --font-size-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.125rem);
+    --font-size-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    --font-size-2xl: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+    --font-size-3xl: clamp(1.875rem, 1.4rem + 1.2vw, 2.5rem);
+    --font-size-4xl: clamp(2.25rem, 1.6rem + 1.6vw, 3rem);
+
+    // Spacing scale (8px base)
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-8: 3rem;
+    --space-10: 4rem;
+    --space-12: 6rem;
+
+    // Layout
+    --container-max: 1280px;
+    --container-padding: var(--space-4);
+    --grid-gap: var(--space-5);
+    --sidebar-width: 280px;
+
+    // Mobile — reduced padding, touch targets (min 44px for accessibility)
+    --touch-target-min: 44px;
+
+    // Borders & Radii
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-full: 9999px;
+    --border-width: 1px;
+
+    // Overlays (light variants for loading states)
+    --color-overlay-light: rgba(255, 255, 255, 0.9);
+    --color-overlay-light-strong: rgba(255, 255, 255, 0.95);
+
+    // Shadows
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+    // Transitions
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms ease;
+
+    // Z-index scale
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-popover: 500;
+    --z-toast: 600;
+}

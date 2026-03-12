@@ -1,0 +1,29 @@
+// =============================================================================
+// BANNERS
+// Replaces stencil/banners with design tokens
+// =============================================================================
+
+.banners {
+    background-color: #{stencilColor("color-primary")};
+    color: #fff;
+    padding: var(--space-2) 0;
+    text-align: center;
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+
+    a {
+        color: #fff;
+    }
+}
+
+.banner {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+
+    + .banner {
+        margin-top: var(--space-4);
+    }
+}

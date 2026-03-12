@@ -1,0 +1,63 @@
+// =============================================================================
+// GLOBAL
+// Replaces foundation/global — baseline, body, img, button, figure
+// =============================================================================
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    padding-top: 3.4375rem;
+    background: var(--color-body-bg);
+    color: var(--color-text);
+    margin: 0;
+    padding-top: 3.4375rem;
+    position: relative;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+
+    @media (min-width: 801px) {
+        padding-top: 0;
+    }
+}
+
+a:hover {
+    cursor: pointer;
+}
+
+figure {
+    margin: 0 0 var(--space-4);
+
+    > figcaption {
+        margin-bottom: var(--space-4);
+    }
+}
+
+figcaption {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin-top: var(--space-2);
+}
+
+img {
+    display: inline-block;
+    height: auto;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+button {
+    background: none;
+    border: 0;
+}
+
+textarea {
+    height: auto;
+    min-height: 50px;
+}
+
+select {
+    width: 100%;
+}

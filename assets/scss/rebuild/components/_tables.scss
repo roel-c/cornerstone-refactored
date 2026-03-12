@@ -1,0 +1,112 @@
+// =============================================================================
+// TABLES
+// Replaces foundation/tables with design tokens
+// =============================================================================
+
+.table {
+    margin-top: 0;
+
+    td + td {
+        border-left: var(--border-width) solid var(--color-border);
+    }
+
+    .table-alignCenter {
+        text-align: center;
+    }
+
+    .table-alignRight {
+        text-align: right;
+    }
+}
+
+.table-actions {
+    margin: var(--space-4);
+    text-align: center;
+
+    .form {
+        margin-bottom: 0;
+    }
+
+    .button {
+        display: block;
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+
+        @media (min-width: 541px) {
+            display: inline-block;
+            margin-bottom: 0;
+            width: auto;
+        }
+
+        + .button {
+            @media (min-width: 541px) {
+                margin-left: var(--space-1);
+            }
+        }
+    }
+}
+
+.table--line {
+    border-color: var(--color-border);
+    border-width: 0 0 1px;
+
+    .table-thead {
+        background-color: var(--color-body-bg);
+        border-color: var(--color-border);
+        border-width: 0 0 1px;
+
+        tr {
+            th {
+                padding-left: 0;
+                padding-right: 0;
+
+                @media (min-width: 541px) {
+                    text-align: center;
+
+                    &:first-child {
+                        text-align: left;
+                    }
+
+                    &:last-child {
+                        text-align: right;
+                    }
+                }
+
+                + th {
+                    padding-left: var(--space-4);
+                }
+            }
+        }
+    }
+
+    tr {
+        border-color: var(--color-border);
+
+        td {
+            display: block;
+            padding-left: 0;
+            padding-right: 0;
+
+            @media (min-width: 541px) {
+                text-align: center;
+
+                &:first-child {
+                    text-align: left;
+                }
+
+                &:last-child {
+                    text-align: right;
+                }
+            }
+
+            + td {
+                padding-left: var(--space-4);
+            }
+        }
+    }
+
+    td + td {
+        border-left: 0;
+    }
+}

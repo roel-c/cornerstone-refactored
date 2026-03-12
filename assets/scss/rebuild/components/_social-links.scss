@@ -1,0 +1,71 @@
+// =============================================================================
+// SOCIAL LINKS
+// Replaces stencil/socialLinks with design tokens
+// =============================================================================
+
+.socialLinks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
+
+    &::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .icon {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        text-decoration: none;
+
+        &:hover svg {
+            fill: #{stencilColor("icon-color-hover")};
+        }
+
+        svg {
+            fill: #{stencilColor("icon-color")};
+            transition: all 0.15s ease;
+        }
+    }
+}
+
+.socialLinks-item--pinterest {
+    width: 25px;
+}
+
+.pin_it_iframe_widget {
+    display: none;
+}
+
+.socialLinks-item {
+    display: inline-block;
+    font-size: 0;
+
+    .socialLinks & {
+        margin-bottom: var(--space-1);
+        margin-right: var(--space-2);
+
+        &:last-child {
+            margin-right: 0;
+        }
+    }
+
+    .socialLinks__link {
+        height: 2rem;
+        position: relative;
+    }
+}
+
+.socialLinks--alt {
+    .icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    svg {
+        fill: var(--color-text-muted);
+    }
+}

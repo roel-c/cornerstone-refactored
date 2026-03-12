@@ -1,0 +1,63 @@
+// =============================================================================
+// PERFORMANCE
+// content-visibility, contain-intrinsic-size, and rendering hints
+// =============================================================================
+
+// Below-fold sections skip rendering until they scroll into view.
+// contain-intrinsic-size provides an estimated height so the scrollbar
+// remains stable and CLS is minimized.
+
+.footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+}
+
+// Homepage product sections (featured, top sellers, new)
+// Typical product carousels are 300-400px tall; 350px prevents layout shifts
+[data-content-region="home_below_featured_products"],
+[data-content-region="home_below_top_products"],
+[data-content-region="home_below_new_products"] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 350px;
+}
+
+// Product page: related/similar tabs, reviews, videos
+.productView-below {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
+}
+
+// Blog post listings (below-fold content on blog index)
+.blog-post:nth-child(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 250px;
+}
+
+// Brand listings (below-fold brands on /brands page)
+.brandGrid .brand:nth-child(n + 7) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 150px;
+}
+
+// Search results (below-fold products)
+.productGrid .product:nth-child(n + 7) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 350px;
+}
+
+// Cart page: shipping estimator + suggestions are below the fold
+.cart-additionalCheckoutButtons,
+.suggestiveCart {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+}
+
+// Category sidebar — NOT deferred. Faceted search filters are critical
+// interactive content. Applying content-visibility:auto to the sidebar
+// would cause a flash when the user scrolls, because the browser defers
+// rendering until it enters the viewport. Keep sidebar fully rendered.
+
+// Inactive tab panels use display:none (set in _tabs.scss) which already
+// removes them from layout. Using content-visibility:hidden would also remove
+// them from the accessibility tree, preventing screen readers from finding content.
+// No additional performance rule needed here.

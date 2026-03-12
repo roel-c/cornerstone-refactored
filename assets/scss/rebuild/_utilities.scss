@@ -1,0 +1,78 @@
+// =============================================================================
+// UTILITY CLASSES
+// Replaces Citadel utilities — only classes used in templates are ported
+// =============================================================================
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+@media (max-width: 800px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 801px) {
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+// Citadel utility classes referenced in Handlebars templates
+.u-hidden {
+    display: none !important;
+}
+
+.u-hiddenVisually {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+
+.is-srOnly {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+
+.u-textAlignCenter {
+    text-align: center !important;
+}
+
+// Aria description — used in Handlebars for accessible hidden labels
+.aria-description--hidden {
+    height: 1px;
+    left: 0;
+    margin-left: -10000px;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 1px;
+}
+
+// Dropdown positioning — rebuild uses display toggling, not off-screen left
+.dropdown,
+.dropdown--quickSearch {
+    left: auto;
+}

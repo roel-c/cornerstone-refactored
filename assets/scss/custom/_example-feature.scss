@@ -1,0 +1,19 @@
+// =============================================================================
+// EXAMPLE FEATURE
+// Use this as a template for new composable styles. Use design tokens only.
+// =============================================================================
+
+.example-feature {
+    padding: var(--space-4);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.example-feature-heading {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-lg);
+    color: var(--color-heading);
+    margin-bottom: var(--space-3);
+}

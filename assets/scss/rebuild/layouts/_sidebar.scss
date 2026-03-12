@@ -1,0 +1,27 @@
+// =============================================================================
+// SIDEBAR BLOCKS
+// Replaces layouts/sidebar/_block.scss with design tokens
+// =============================================================================
+
+.sidebarBlock {
+    + .sidebarBlock {
+        border-top: var(--border-width) solid var(--color-border);
+        margin-top: var(--space-5);
+        padding-top: var(--space-5);
+    }
+}
+
+.sidebarBlock-heading {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-heading);
+    margin-top: 0;
+    margin-bottom: var(--space-3);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    &.heading-price {
+        @media (min-width: 801px) {
+            margin-top: calc(var(--space-3) * -1);
+        }
+    }
+}

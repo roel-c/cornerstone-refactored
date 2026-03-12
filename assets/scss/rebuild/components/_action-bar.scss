@@ -1,0 +1,75 @@
+// =============================================================================
+// ACTION BAR
+// Replaces citadel/actionBar — sort/filter bar on category pages
+// =============================================================================
+
+.actionBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 var(--space-4);
+    gap: var(--space-3);
+
+    .button {
+        margin-bottom: 0;
+    }
+}
+
+.actionBar-link {
+    display: block;
+    padding: var(--space-2) 0;
+}
+
+.actionBar-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+
+    .form-label {
+        display: inline-block;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-xs);
+        line-height: 1.5;
+        margin: 0 var(--space-2) 0 0;
+    }
+
+    .form-select,
+    .form-input {
+        display: inline-block;
+        width: auto;
+    }
+
+    .form-field {
+        background-color: var(--color-body-bg);
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-sm);
+
+        &:hover {
+            border-color: #{stencilColor("input-border-color-active")};
+        }
+
+        .form-input,
+        .form-select {
+            border: 0;
+            padding-left: var(--space-2);
+        }
+
+        .form-select {
+            color: var(--color-link);
+            height: 1.75rem;
+        }
+    }
+}
+
+.actionBar-section--alt {
+    margin-left: auto;
+}
+
+.actionBar-item {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0;
+    vertical-align: middle;
+}

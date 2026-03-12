@@ -1,0 +1,204 @@
+// =============================================================================
+// FACETED SEARCH
+// Replaces stencil/facetedSearch with design tokens
+// =============================================================================
+
+.facetedSearch-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: var(--space-3);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    background: var(--color-body-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+
+    &:hover {
+        border-color: var(--color-primary);
+    }
+
+    &.is-open {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        margin-bottom: 0;
+    }
+}
+
+.facetedSearch-toggle-text {
+    flex: 1;
+    text-align: left;
+}
+
+.facetedSearch-toggle-indicator {
+    display: inline-flex;
+    transition: transform var(--transition-fast);
+
+    .facetedSearch-toggle.is-open & {
+        transform: rotate(180deg);
+    }
+}
+
+.facetedSearch-navList {
+    display: none;
+
+    &.is-open {
+        display: block;
+    }
+}
+
+.facet-quick-heading {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-2);
+}
+
+.facetedSearch-optionColumns {
+    @media (min-width: 801px) {
+        columns: 2;
+        column-gap: var(--space-4);
+    }
+}
+
+.facetedSearch-refineFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+}
+
+.facetedSearch-content--rating {
+    .is-selected {
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+}
+
+.reset-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-link);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-link-hover);
+    }
+}
+
+// Container
+.facetedSearch {
+    margin-bottom: var(--space-5);
+}
+
+// Sidebar blocks — shared wrapper used by faceted search + other sidebar widgets
+.sidebarBlock {
+    margin-bottom: var(--space-5);
+
+    .sidebarBlock-heading {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-heading);
+        color: var(--color-heading);
+        margin-bottom: var(--space-3);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+}
+
+// Nav list used inside facets
+.navList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .navList-item {
+        margin: 0;
+    }
+
+    .navList-action {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-2) 0;
+        color: var(--color-text);
+        font-size: var(--font-size-sm);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+
+        &:hover {
+            color: var(--color-link);
+        }
+
+        &.is-active {
+            color: var(--color-link);
+            font-weight: var(--font-weight-semibold);
+        }
+    }
+
+    .navList-action.navList-action--checkbox {
+        display: block;
+        padding: var(--space-2) 0 var(--space-2) 1.75rem;
+    }
+}
+
+// Selected facet labels (chips)
+.facetLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: border-color var(--transition-fast);
+
+    &:hover {
+        border-color: var(--color-primary);
+    }
+}
+
+// "Clear" link on each facet accordion heading
+.facetedSearch-clearLink {
+    font-size: var(--font-size-xs);
+    color: var(--color-link);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-link-hover);
+    }
+}
+
+// Toggle link (shared by facets and other collapsible sections)
+.toggleLink {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-link);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-link-hover);
+    }
+}

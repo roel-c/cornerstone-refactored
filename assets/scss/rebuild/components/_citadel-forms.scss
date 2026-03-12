@@ -1,0 +1,446 @@
+// =============================================================================
+// CITADEL FORMS
+// Replaces citadel/forms — form states, options, actions, validation
+// =============================================================================
+
+// Hidden label forms
+// ---------------------------------------------------------------------------
+
+.form--hiddenLabels {
+    .form-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+// Inline messages
+// ---------------------------------------------------------------------------
+
+.form-inlineMessage {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-error);
+}
+
+// Error state
+// ---------------------------------------------------------------------------
+
+.form-field--error {
+    .form-input {
+        float: none;
+    }
+
+    .form-inlineMessage {
+        &::before {
+            background: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z' fill='%23d14343' /%3E%3C/svg%3E") no-repeat;
+            background-size: 100%;
+            content: "";
+            display: inline-block;
+            height: 0.875rem;
+            left: -0.125rem;
+            margin-right: 0.0625rem;
+            position: relative;
+            top: 0.1875rem;
+            width: 0.875rem;
+        }
+    }
+}
+
+// Success state
+// ---------------------------------------------------------------------------
+
+.form-field--success {
+    .form-input[type="text"] {
+        padding-right: 2.5rem;
+        background: {
+            image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z' fill='%234ab866' /%3E%3C/svg%3E");
+            position: right 0.45rem center;
+            repeat: no-repeat;
+        }
+    }
+
+    .form-input[name="credit_card_number"],
+    .form-input[name="cvv"] {
+        background-position: right 1.5rem center;
+    }
+}
+
+// Checkbox / radio positioning
+// ---------------------------------------------------------------------------
+
+.form-checkbox,
+.form-radio {
+    + .form-label {
+        display: inline;
+        font-weight: var(--font-weight-body);
+        margin-left: var(--space-1);
+        margin-right: var(--space-4);
+        margin-bottom: 0;
+        cursor: pointer;
+
+        &:last-child {
+            display: inline;
+            margin-right: 0;
+            margin-bottom: -0.2rem;
+        }
+
+        &::after {
+            top: 0.25rem;
+        }
+
+        &::before {
+            top: 0.1875rem;
+        }
+    }
+}
+
+.form-option-wrapper {
+    display: inline-block;
+    position: relative;
+}
+
+// Hide radio/checkbox inputs in rectangle-list and swatch attribute containers —
+// the .form-option label is the visual control, the input is only for form state.
+// Does NOT affect set-radio (visible radios) or input-checkbox (visible checkbox).
+[data-product-attribute="set-rectangle"],
+[data-product-attribute="swatch"] {
+    .form-radio,
+    .form-checkbox {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+// Form actions
+// ---------------------------------------------------------------------------
+
+.form-actions {
+    display: block;
+    text-align: center;
+    margin-top: var(--space-5);
+
+    @media (min-width: 541px) {
+        margin-top: var(--space-4);
+    }
+
+    .button,
+    input,
+    a {
+        vertical-align: top;
+        width: 100%;
+
+        @media (min-width: 541px) {
+            margin-bottom: 0;
+            width: auto;
+        }
+
+        + .button,
+        + input,
+        + a {
+            margin-top: var(--space-2);
+
+            @media (min-width: 541px) {
+                margin: 0 0 0 var(--space-2);
+            }
+        }
+    }
+}
+
+// Label alternate (headingSans)
+// ---------------------------------------------------------------------------
+
+.form-label--alternate {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-xs);
+    margin-bottom: var(--space-2);
+}
+
+// Date / small selects
+// ---------------------------------------------------------------------------
+
+.form-select--date {
+    width: initial;
+
+    + .form-select--date {
+        margin-left: var(--space-1);
+    }
+}
+
+.form-select--small,
+.form-select--date {
+    background-position: right 0.35rem top 0.35rem;
+    background-size: 1.125rem;
+    font-size: var(--font-size-sm);
+    height: 2.5rem;
+
+    @media (max-width: 540px) {
+        font-size: var(--font-size-base);
+        height: 2.75rem;
+    }
+    line-height: 1rem;
+    max-width: 20rem;
+    padding: 0.3rem 2rem 0.3rem 0.5rem;
+}
+
+.form-select--short {
+    max-width: 6rem;
+    width: 4.5rem;
+}
+
+// File upload
+// ---------------------------------------------------------------------------
+
+.form-file {
+    margin-bottom: var(--space-1);
+}
+
+.form-fileDescription {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+// Field group (border container)
+// ---------------------------------------------------------------------------
+
+.form-field-group {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
+}
+
+// Form column (2-col layout)
+// ---------------------------------------------------------------------------
+
+.form-column {
+    width: 100%;
+
+    @media (min-width: 541px) {
+        display: inline-block;
+        width: 50%;
+        vertical-align: top;
+        padding: 0 var(--space-2);
+    }
+}
+
+// Prefix/Postfix (newsletter, coupon inputs)
+// ---------------------------------------------------------------------------
+
+.form-prefixPostfix {
+    &.wrap {
+        flex-wrap: wrap;
+    }
+
+    .form-input,
+    .button {
+        display: block;
+        width: 100%;
+    }
+
+    .form-input {
+        @media (min-width: 1025px) {
+            width: auto;
+        }
+    }
+
+    .button {
+        @media (min-width: 1025px) {
+            width: auto;
+        }
+    }
+
+    .form-inlineMessage {
+        margin-bottom: var(--space-1);
+
+        @media (min-width: 1025px) {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.form-prefixPostfix--centeredColumn {
+    &.wrap {
+        flex-direction: column;
+    }
+
+    .g-recaptcha {
+        margin: 2em auto 0;
+    }
+
+    .form-prefixPostfix-button--postfix {
+        @media (min-width: 1025px) {
+            margin: 1em 0 var(--space-2);
+        }
+    }
+}
+
+.form-prefixPostfix-button--postfix {
+    margin: var(--space-2) 0 0;
+    order: 1;
+
+    @media (min-width: 1025px) {
+        margin: 0 0 0 var(--space-2);
+        order: 0;
+    }
+}
+
+// Increment (quantity stepper)
+// ---------------------------------------------------------------------------
+
+.form-increment {
+    .button {
+        margin: 0;
+        padding: var(--space-1) var(--space-1);
+    }
+}
+
+.form-input--incrementTotal {
+    border: 0;
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    height: auto;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    width: var(--space-6);
+
+    .form-field--success & {
+        float: none;
+    }
+}
+
+// Product options (swatches, variants)
+// ---------------------------------------------------------------------------
+
+.form-option {
+    border: 1px solid #{stencilColor("input-border-color")};
+    color: #{stencilColor("form-label-font-color")};
+    cursor: pointer;
+    display: inline-block;
+    font-size: 0;
+    margin-bottom: var(--space-2);
+    margin-right: var(--space-2);
+    padding: var(--border-width);
+    transition: all 0.15s ease;
+
+    &:hover {
+        border-color: #{stencilColor("input-border-color-active")};
+    }
+
+    .form-radio:checked + & {
+        border-color: #{stencilColor("checkRadio-color")};
+        box-shadow: 0 0 0 1px #{stencilColor("checkRadio-color")};
+    }
+}
+
+.form-option-variant {
+    display: inline-block;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    line-height: 2.75rem;
+    padding: 0 var(--space-3);
+    pointer-events: none;
+    text-align: center;
+
+    @media (max-width: 540px) {
+        min-width: 3rem;
+        min-height: 3rem;
+        line-height: 3rem;
+        padding: 0 var(--space-4);
+        font-size: var(--font-size-lg);
+    }
+}
+
+// .form-option-variant--color, --pattern sizes → _swatch.scss (config-driven via stencilString)
+
+// Small input
+// ---------------------------------------------------------------------------
+
+.form-input--small {
+    font-size: var(--font-size-sm);
+    height: 2.5rem;
+    line-height: 1rem;
+    padding: 0.3rem 0.5rem;
+
+    @media (max-width: 540px) {
+        font-size: var(--font-size-base);
+        height: 2.75rem;
+    }
+}
+
+// Min/max row (price range filter)
+// ---------------------------------------------------------------------------
+
+.form-minMaxRow {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-end;
+
+    .form-field {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .button {
+        margin-bottom: 0;
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+    }
+}
+
+// Half-width form rows
+// ---------------------------------------------------------------------------
+
+.form-row--half > .form-field:nth-child(odd) {
+    @media (min-width: 541px) {
+        clear: left;
+    }
+}
+
+// Out-of-stock product attributes
+// ---------------------------------------------------------------------------
+
+[data-product-attribute] {
+    .form-option {
+        overflow: hidden;
+        position: relative;
+
+        &.unavailable {
+            background-color: #ddd;
+            opacity: 0.3;
+
+            &::before {
+                background-color: #000;
+                content: "";
+                height: 2px;
+                left: -5px;
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%) rotate(-45deg);
+                width: 141%;
+            }
+        }
+    }
+}
+
+[data-product-attribute="set-radio"],
+[data-product-attribute="product-list"] {
+    .unavailable {
+        opacity: 0.6;
+        text-decoration: line-through;
+    }
+}

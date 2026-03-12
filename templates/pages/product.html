@@ -1,0 +1,48 @@
+---
+product:
+    videos:
+        limit: {{theme_settings.productpage_videos_count}}
+    reviews:
+        limit: {{theme_settings.productpage_reviews_count}}
+    related_products:
+        limit: {{theme_settings.productpage_related_products_count}}
+    similar_by_views:
+        limit: {{theme_settings.productpage_similar_by_views_count}}
+---
+{{inject 'productId' product.id}}
+
+{{#partial "head"}}
+    {{#unless product.meta_description}}
+        <meta name="description" content="{{#if product.brand}}{{product.brand.name}} — {{/if}}{{product.title}}{{#if product.price.without_tax}} — {{product.price.without_tax.formatted}}{{/if}}">
+    {{/unless}}
+{{/partial}}
+
+{{#partial "page"}}
+
+    {{> components/common/breadcrumbs breadcrumbs=breadcrumbs}}
+
+    {{#each product.shipping_messages}}
+        {{> components/common/alert/alert-info message}}
+    {{/each}}
+
+    <div>
+        {{> components/products/product-view}}
+
+        {{{region name="product_below_content"}}}
+
+        <div class="productView-below">
+            {{#if product.videos.list.length}}
+                {{> components/products/videos product.videos}}
+            {{/if}}
+
+            {{#all settings.show_product_reviews theme_settings.show_product_reviews (if theme_settings.show_product_details_tabs '!==' true)}}
+                {{> components/products/reviews reviews=product.reviews product=product urls=urls}}
+            {{/all}}
+
+            {{> components/products/tabs}}
+        </div>
+    </div>
+
+    {{> components/products/schema}}
+{{/partial}}
+{{> layout/base}}

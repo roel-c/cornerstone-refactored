@@ -1,0 +1,9 @@
+<h2 class="page-heading">{{lang 'products.new' }}</h2>
+
+<ul class="productGrid productGrid--maxCol{{ columns }}" data-product-type="new" data-list-name="New Products">
+    {{#each products}}
+        <li class="product">
+            {{>components/products/card settings=../settings theme_settings=../theme_settings customer=../customer event="list" position=(add @index 1)}}
+        </li>
+    {{/each}}
+</ul>

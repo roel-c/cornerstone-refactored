@@ -1,0 +1,409 @@
+// =============================================================================
+// MODAL (native <dialog>)
+// Replaces Foundation reveal with native dialog API
+// =============================================================================
+
+// Override Foundation reveal-modal-base which sets display:none; visibility:hidden
+// on .modal elements. Native <dialog> manages visibility via the [open] attribute
+// and the top layer, so we must force these back.
+dialog.modal {
+    display: none;
+    visibility: hidden;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    background: var(--color-body-bg);
+    width: 95vw;
+    max-width: 32rem;
+    max-height: 90vh;
+    overflow: hidden;
+
+    &.modal--large {
+        max-width: 56rem;
+    }
+
+    &.modal--small {
+        max-width: 24rem;
+    }
+
+    outline: none;
+
+    &[open] {
+        display: block;
+        visibility: visible;
+        animation: modal-in 0.2s ease;
+    }
+
+    &::backdrop {
+        background: var(--color-overlay);
+        animation: modal-backdrop-in 0.2s ease;
+    }
+}
+
+@keyframes modal-backdrop-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.modal-header {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    position: relative;
+    text-align: center;
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.modal-header-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-heading);
+    margin: 0;
+}
+
+// Success checkmark — only on the add-to-cart preview (the sole template using this ID)
+#modal-header-title::before {
+    content: "\2713";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: #fff;
+    background: var(--color-success);
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    z-index: 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: var(--color-icon);
+    font-size: 1.5rem;
+    line-height: 2.5rem;
+    text-align: center;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--color-icon-hover);
+    }
+}
+
+.modal-body {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--space-4);
+}
+
+// =============================================================================
+// ADD-TO-CART MODAL (preview cart)
+// Top-to-bottom flow: product confirmation → cart summary → actions.
+// The template renders .previewCartCheckout first and .productView second;
+// CSS order flips the visual sequence without touching the HTML.
+// =============================================================================
+
+.previewCart {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+// ---- Product confirmation card (visual first) ----
+
+.previewCart .productView {
+    order: -1;
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+
+    @media (min-width: 541px) {
+        grid-template-columns: 7rem 1fr;
+    }
+}
+
+.previewCart .productView-image {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.previewCart .productView-img-container img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.previewCart .productView-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.previewCart .productView-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-heading);
+    margin: 0;
+}
+
+.previewCart .productView-brand {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.previewCart .productView-price {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-heading);
+}
+
+.previewCart .productView-info {
+    display: inline;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.previewCart .productView-info-name,
+.previewCart .productView-info-value {
+    display: inline;
+    margin: 0;
+    font-weight: var(--font-weight-body);
+}
+
+.previewCart .productView-info-name::after {
+    content: ":\00a0";
+}
+
+.previewCart .productView-description {
+    display: none;
+}
+
+// ---- Checkout actions (visual second) ----
+
+.previewCartCheckout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+}
+
+// Subtotal + cart quantity as a summary bar between product and buttons
+.previewCartCheckout-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: var(--space-3) 0;
+    border-top: var(--border-width) solid var(--color-border);
+    border-bottom: var(--border-width) solid var(--color-border);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.previewCartCheckout-price {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-heading);
+    color: var(--color-heading);
+}
+
+// Cart quantity text sits above the subtotal bar
+.previewCartCheckout > [data-cart-quantity] {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    order: -1;
+}
+
+// All buttons full-width and centered
+.previewCartCheckout > .button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+}
+
+// "Proceed to checkout" — primary filled action
+.previewCartCheckout > a[data-primary-checkout-now-action] {
+    order: 10;
+}
+
+// "Continue shopping" closes modal — secondary outline button
+.previewCartCheckout > a[data-reveal-close] {
+    order: 11;
+    background: transparent;
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border);
+
+    &:hover {
+        background: var(--color-surface);
+        border-color: var(--color-text);
+    }
+}
+
+// "View or edit your cart" — tertiary text link (the only .button without --primary)
+.previewCartCheckout > a.button:not(.button--primary) {
+    order: 12;
+    background: none;
+    border: none;
+    color: var(--color-link);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-body);
+    text-align: center;
+    text-decoration: underline;
+    padding: 0;
+    width: auto;
+
+    &:hover {
+        color: var(--color-link-hover);
+        background: none;
+    }
+}
+
+.previewCartCheckout-additionalCheckoutButtons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    order: 13;
+}
+
+// ---- Suggested products ----
+
+.suggestiveCart {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+
+    > h2 {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-heading);
+        margin-bottom: var(--space-4);
+    }
+}
+
+// =============================================================================
+// ALERT MODAL (confirm / error dialogs)
+// Used by showAlertModal() for cart delete, validation errors, etc.
+// =============================================================================
+
+.modal--alert {
+    text-align: center;
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    max-width: 24rem;
+
+    .modal-content {
+        font-size: var(--font-size-base);
+        line-height: 1.5;
+        color: var(--color-text);
+        margin-bottom: var(--space-5);
+    }
+}
+
+// Icon circles
+.alert-icon {
+    display: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto var(--space-4);
+    border-radius: 50%;
+    border: 3px solid transparent;
+    position: relative;
+}
+
+.error-icon {
+    border-color: var(--color-error);
+
+    .icon-content {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .line {
+        position: absolute;
+        width: 2px;
+        height: 1.25rem;
+        background: var(--color-error);
+        top: 50%;
+        left: 50%;
+        border-radius: 1px;
+    }
+
+    .line-left {
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .line-right {
+        transform: translate(-50%, -50%) rotate(-45deg);
+    }
+}
+
+.warning-icon {
+    border-color: var(--color-warning);
+
+    .icon-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+        color: var(--color-warning);
+        line-height: 1;
+    }
+}
+
+// Button row
+.modal--alert .button-container {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+.modal--alert .button-container .confirm {
+    min-width: 6rem;
+}
+
+.modal--alert .button-container .cancel {
+    min-width: 6rem;
+    background: transparent;
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border);
+
+    &:hover {
+        background: var(--color-surface);
+        border-color: var(--color-text);
+    }
+}

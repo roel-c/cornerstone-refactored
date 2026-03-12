@@ -1,0 +1,144 @@
+// =============================================================================
+// MICRO COMPONENTS
+// Consolidated replacements for small Stencil components:
+//   ribbon, quickView, price, textTruncate, facetLabel, rating, category, contact
+// =============================================================================
+
+// Ribbon
+// ---------------------------------------------------------------------------
+
+.has-ribbon {
+    position: relative;
+}
+
+.ribbon {
+    background-color: var(--color-heading);
+    color: #fff;
+    cursor: default;
+    font-weight: 700;
+    margin: -0.6875rem -0.6875rem 0 0;
+    padding: 0.0625rem var(--space-4);
+    position: absolute;
+    right: 0;
+    text-transform: uppercase;
+    top: 0;
+    z-index: 1;
+}
+
+// Quick View
+// ---------------------------------------------------------------------------
+
+.quickView {
+    &::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+}
+
+// Price
+// ---------------------------------------------------------------------------
+
+.price--rrp,
+.price--non-sale,
+.price--discounted {
+    text-decoration: line-through;
+}
+
+.price-section--minor {
+    color: var(--color-text-muted);
+}
+
+// Text Truncate
+// ---------------------------------------------------------------------------
+
+.textTruncate {
+    padding-bottom: var(--space-4);
+    position: relative;
+    transition: max-height 100ms ease-out;
+}
+
+.js .textTruncate {
+    max-height: 110px;
+    overflow: hidden;
+}
+
+.js .textTruncate--visible {
+    max-height: 62.5rem;
+}
+
+.textTruncate-viewMore {
+    background-color: var(--color-body-bg);
+    bottom: 0;
+    padding-top: 10px;
+    position: absolute;
+    width: 100%;
+}
+
+// Facet Label (selected filter pills)
+// ---------------------------------------------------------------------------
+
+.facetLabel {
+    background: var(--color-surface);
+    border-radius: 4px;
+    padding: 0.125rem 0.575rem;
+    text-decoration: none;
+
+    .icon {
+        width: 12px;
+        height: 12px;
+        display: inline-block;
+        fill: var(--color-text-muted);
+        position: relative;
+        top: -1px;
+    }
+}
+
+// Rating Stars
+// ---------------------------------------------------------------------------
+
+.icon--ratingEmpty {
+    svg {
+        fill: #{stencilColor("icon-ratingEmpty")};
+    }
+}
+
+.icon--ratingFull {
+    svg {
+        fill: #{stencilColor("icon-ratingFull")};
+    }
+}
+
+.rating--small {
+    display: inline-block;
+
+    .icon {
+        width: 14px;
+        height: 14px;
+        margin-top: -3px;
+    }
+}
+
+// Category Header
+// ---------------------------------------------------------------------------
+
+.category-header-image {
+    width: 100%;
+}
+
+// Contact Page (captcha)
+// ---------------------------------------------------------------------------
+
+.manual-captcha-input-container {
+    align-items: center;
+    display: flex;
+
+    .question {
+        font-size: 1.25rem;
+        margin-right: 1rem;
+    }
+
+    .form-input {
+        flex: 1;
+    }
+}

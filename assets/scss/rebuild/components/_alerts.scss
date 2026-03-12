@@ -1,0 +1,90 @@
+// =============================================================================
+// ALERTS
+// Replaces foundation/alerts + citadel alert styles with design tokens
+// =============================================================================
+
+.alertBox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    background: var(--alert-bg);
+    color: var(--alert-color);
+}
+
+.alertBox--success {
+    background: color-mix(in srgb, var(--color-success) 10%, transparent);
+    border-color: var(--color-success);
+    color: var(--color-text);
+}
+
+.alertBox--error {
+    background: color-mix(in srgb, var(--color-error) 10%, transparent);
+    border-color: var(--color-error);
+    color: var(--color-text);
+}
+
+.alertBox--warning {
+    background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+    border-color: var(--color-warning);
+    color: var(--color-text);
+}
+
+.alertBox--info {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.alertBox-icon {
+    flex-shrink: 0;
+
+    .icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    svg {
+        fill: currentColor;
+    }
+}
+
+.alertBox-message {
+    flex: 1;
+    min-width: 0;
+}
+
+.alertBox-column {
+    flex: 1;
+    min-width: 0;
+}
+
+.alertBox-close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+    transition: color var(--transition-fast);
+
+    &:hover {
+        color: var(--color-text);
+    }
+
+    svg {
+        fill: currentColor;
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+}

@@ -1,0 +1,21 @@
+// =============================================================================
+// CORNERSTONE REBUILD — Theme Stylesheet
+//
+// The entire visual CSS stack is produced by the rebuild layer.
+// All legacy Foundation, Citadel, and Stencil component/layout imports have
+// been removed. The infrastructure layers (Tools, Settings, Vendor, Utilities,
+// Common) that supported them are also removed — the rebuild uses Stencil
+// compiler built-ins (stencilColor, stencilFontFamily, etc.) directly via
+// CSS custom properties in _tokens.scss.
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// REBUILD — Design tokens, reset, grid, typography, forms, buttons,
+//   57 component/layout files, foundation neutralizer
+// ---------------------------------------------------------------------------
+@import "rebuild/rebuild";
+
+// ---------------------------------------------------------------------------
+// CUSTOM — Site-specific / composable feature styles
+// ---------------------------------------------------------------------------
+@import "custom/custom";

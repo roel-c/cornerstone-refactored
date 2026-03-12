@@ -1,0 +1,178 @@
+// =============================================================================
+// TYPOGRAPHY
+// Replaces Citadel foundation/type — base type styles, headings, lists, etc.
+// Single source of truth for body and headings (no neutralizer override).
+// =============================================================================
+
+html {
+    font-size: 87.5%;
+
+    @media (min-width: 541px) {
+        font-size: 93.75%;
+    }
+
+    @media (min-width: 801px) {
+        font-size: 100%;
+    }
+}
+
+body {
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-base);
+    font-style: normal;
+    font-weight: var(--font-weight-body);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-body-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--color-link);
+    line-height: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        color: var(--color-link-hover);
+    }
+}
+
+p {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-body);
+    line-height: var(--line-height-base);
+    margin-bottom: var(--space-4);
+}
+
+small {
+    font-size: var(--font-size-xs);
+    line-height: inherit;
+}
+
+strong, b {
+    font-weight: var(--font-weight-semibold);
+    line-height: inherit;
+}
+
+em, i {
+    font-style: italic;
+    line-height: inherit;
+}
+
+hr {
+    border: solid var(--color-border);
+    border-width: 1px 0 0;
+    clear: both;
+    height: 0;
+    margin: var(--space-5) 0;
+}
+
+code {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: monospace;
+    font-size: 0.875em;
+    padding: 0.125rem 0.25rem;
+}
+
+ul, ol, dl {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    margin-bottom: var(--space-4);
+    list-style-position: outside;
+}
+
+ul ul, ol ol, ul ol, ol ul {
+    margin-left: var(--space-4);
+    margin-bottom: 0;
+}
+
+ul {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+dl {
+    dt {
+        font-weight: var(--font-weight-semibold);
+        margin-bottom: var(--space-1);
+    }
+
+    dd {
+        margin-bottom: var(--space-3);
+    }
+}
+
+blockquote {
+    border-left: 3px solid var(--color-border);
+    padding: var(--space-3) var(--space-4);
+    margin: var(--space-4) 0;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+cite {
+    color: #{stencilColor("blockquote-cite-font-color")};
+    display: block;
+    font-size: var(--font-size-sm);
+
+    &::before {
+        content: "\2014 \0020";
+    }
+}
+
+abbr {
+    border-bottom: 1px dotted var(--color-text-muted);
+    cursor: help;
+}
+
+// Headings — single source of truth (Page Builder sizes via tokens)
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-heading);
+    font-style: normal;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: var(--space-4);
+    letter-spacing: normal;
+    text-rendering: optimizeLegibility;
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+h4 { font-size: var(--font-size-h4); }
+h5 { font-size: var(--font-size-h5); }
+h6 { font-size: var(--font-size-h6); }
+
+.page-heading {
+    font-style: normal;
+    text-align: center;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-6);
+}
+
+// Definition list (product details, etc.)
+.definitionList {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem var(--space-3);
+    font-size: var(--font-size-base);
+}
+
+.definitionList-key {
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text-muted);
+    float: none;
+}
+
+.definitionList-value {
+    color: var(--color-text);
+    margin: 0;
+}

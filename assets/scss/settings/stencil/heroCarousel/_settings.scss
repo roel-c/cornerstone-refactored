@@ -1,0 +1,9 @@
+// Hero Carousel Settings
+// -----------------------------------------------------------------------------
+
+$carousel-bgColor:              stencilColor("carousel-bgColor");
+$carousel-description-color:    stencilColor("carousel-description-color");
+$carousel-title-color:          stencilColor("carousel-title-color");
+$carousel-dot-bgColor:          rgba(stencilColor("carousel-dot-bgColor"), 0.9);
+
+$heroCarousel-bgColor: rgba($carousel-bgColor, 0.9);

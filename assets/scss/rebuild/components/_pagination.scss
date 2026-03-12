@@ -1,0 +1,108 @@
+// =============================================================================
+// PAGINATION
+// Replaces foundation/pagination with design tokens
+// =============================================================================
+
+.pagination-list {
+    font-size: var(--font-size-base);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    margin: var(--space-5) 0;
+    padding: 0;
+}
+
+.pagination-item {
+    display: inline-flex;
+    line-height: 1;
+
+    .pagination-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.25rem;
+        min-height: 2.25rem;
+        padding: var(--space-1) var(--space-2);
+        font-size: var(--font-size-sm);
+        color: var(--color-text);
+        text-decoration: none;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--radius-md);
+        transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+
+        &:hover {
+            color: var(--color-link);
+            background: var(--color-surface);
+            border-color: var(--color-border);
+        }
+    }
+
+    &.pagination-item--current {
+        .pagination-link {
+            color: var(--button-primary-color);
+            background: var(--button-primary-bg);
+            border-color: var(--button-primary-bg);
+            font-weight: 700;
+        }
+    }
+
+    &.pagination-item--previous,
+    &.pagination-item--next {
+        > a {
+            color: var(--color-text-muted);
+
+            &:hover {
+                color: var(--color-link);
+            }
+        }
+
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+
+            svg {
+                fill: currentColor;
+            }
+        }
+    }
+}
+
+.pagination-item--previous {
+    margin-right: auto;
+}
+
+.pagination-item--next {
+    margin-left: auto;
+}
+
+// Simple pagination (prev/next only)
+// ---------------------------------------------------------------------------
+
+.pagination-list--small {
+    position: relative;
+    min-height: 2.5rem;
+
+    .pagination-item {
+        color: var(--color-text-muted);
+        line-height: 2.5rem;
+    }
+
+    .pagination-link {
+        padding: var(--space-1) var(--space-3);
+    }
+
+    .pagination-item--previous {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .pagination-item--next {
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+}

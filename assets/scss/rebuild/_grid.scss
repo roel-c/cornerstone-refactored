@@ -1,0 +1,51 @@
+// =============================================================================
+// LAYOUT — CSS GRID + FLEXBOX
+// Replaces Foundation 5 float-based 12-column grid
+// =============================================================================
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+
+    @media (min-width: 993px) {
+        padding-inline: calc(var(--container-padding) * 2);
+    }
+}
+
+.page-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap);
+
+    @media (min-width: 801px) {
+        &.has-sidebar {
+            grid-template-columns: var(--sidebar-width) 1fr;
+        }
+    }
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--grid-gap);
+
+    @media (max-width: 360px) {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: var(--space-3);
+    }
+}
+
+// Compatibility: stock Cornerstone uses .row and .columns — provide minimal grid
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: calc(var(--container-padding) * -1);
+}
+
+.columns {
+    flex: 1 1 auto;
+    padding-inline: var(--container-padding);
+    min-width: 0;
+}

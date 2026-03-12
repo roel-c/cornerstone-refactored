@@ -1,0 +1,118 @@
+// =============================================================================
+// FORMS
+// Base styles for form elements — stock JS targets .form-field, .form-label, etc.
+// =============================================================================
+
+.form {
+    margin: 0 0 var(--space-4);
+}
+
+.form-fieldset {
+    border: 0;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+}
+
+.form-legend {
+    display: block;
+    font-weight: var(--font-weight-heading);
+    line-height: 1.4;
+    margin-bottom: var(--space-3);
+    padding: 0;
+    width: 100%;
+}
+
+.form-body {
+    margin-bottom: var(--space-4);
+    max-width: 100%;
+    padding: var(--space-4);
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+
+    > .form-field {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+.form-field {
+    margin-bottom: var(--space-4);
+}
+
+.form-label {
+    display: block;
+    font-weight: var(--font-weight-heading);
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: var(--input-font-color);
+    background-color: var(--input-bg);
+    border: var(--border-width) solid var(--input-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast);
+
+    &:focus {
+        outline: none;
+        border-color: var(--input-border-active);
+    }
+
+    &::placeholder {
+        color: var(--color-text-muted);
+    }
+
+    &:disabled,
+    &[readonly] {
+        background-color: var(--input-disabled-bg);
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    &::-ms-clear {
+        width: 0;
+        height: 0;
+    }
+}
+
+textarea.form-input {
+    height: auto;
+    min-height: 50px;
+}
+
+.form-select {
+    appearance: none;
+    background-color: var(--select-bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23757575' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-3) center;
+    padding-right: var(--space-8);
+}
+
+// .form-option, .form-option-variant, .form-inlineMessage, .form-actions
+// → consolidated in components/_citadel-forms.scss (single source of truth)
+
+.form-label--inlineSmall {
+    small {
+        color: var(--color-text-muted);
+        float: none;
+        font-size: inherit;
+        font-weight: var(--font-weight-body);
+        margin-left: var(--space-1);
+        text-transform: none;
+    }
+}
+
+.coupon-form,
+.coupon-code-form {
+    font-size: var(--font-size-base);
+}

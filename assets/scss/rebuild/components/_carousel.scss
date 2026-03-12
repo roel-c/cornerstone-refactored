@@ -1,0 +1,384 @@
+// =============================================================================
+// CAROUSEL (scroll-snap)
+// Replaces Slick Carousel with native CSS scroll-snap
+// =============================================================================
+
+// Hero carousel wrapper
+.heroCarousel {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    margin-bottom: var(--space-6);
+    margin-top: 0;
+    opacity: 1;
+}
+
+.heroCarousel:not(.carousel-initialized) {
+    .heroCarousel-slide:not(.heroCarousel-slide--first) {
+        display: none;
+    }
+}
+
+.heroCarousel.carousel-initialized {
+    .heroCarousel-slide {
+        display: block;
+    }
+}
+
+// Product carousel wrapper
+.productCarousel {
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+}
+
+.productCarousel-slide {
+    width: auto;
+    float: none;
+}
+
+// Base scroll container
+.carousel-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 0;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+// Hero carousel — full-width slides
+.heroCarousel .carousel-scroll {
+    .carousel-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+    }
+}
+
+// Product carousel — responsive columns (mobileFirst: 2 → 3 → columns)
+.productCarousel .carousel-scroll {
+    .carousel-slide {
+        flex: 0 0 50%;
+        scroll-snap-align: start;
+        padding: var(--space-2);
+
+        @media (min-width: 551px) {
+            flex: 0 0 33.333%;
+        }
+
+        @media (min-width: 801px) {
+            flex: 0 0 calc(100% / var(--carousel-columns, 6));
+        }
+    }
+}
+
+// Product thumbnails — fixed width
+.productView-thumbnails.carousel-scroll {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+
+    .carousel-slide {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+}
+
+// Carousel controls container
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+// Arrows — positioned outside carousel content
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2rem;
+    height: 2.5rem;
+    padding: 0;
+    background: var(--carousel-arrow-bg);
+    border: 1px solid var(--carousel-arrow-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    z-index: 1;
+    color: var(--carousel-arrow-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast), background var(--transition-fast);
+
+    &::before {
+        content: "";
+        display: block;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+    }
+
+    &:hover {
+        color: var(--carousel-arrow-color-hover);
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    &.carousel-arrow--prev {
+        left: calc(var(--space-4) * -1 - 2rem);
+
+        &::before {
+            transform: rotate(135deg);
+        }
+    }
+
+    &.carousel-arrow--next {
+        right: calc(var(--space-4) * -1 - 2rem);
+
+        &::before {
+            transform: rotate(-45deg);
+        }
+    }
+}
+
+// On smaller viewports, tuck arrows just inside the edges
+@media (max-width: 1400px) {
+    .carousel-arrow {
+        &.carousel-arrow--prev {
+            left: var(--space-1);
+        }
+
+        &.carousel-arrow--next {
+            right: var(--space-1);
+        }
+    }
+}
+
+// Dots
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    button {
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        background: transparent;
+        border: none;
+        font-size: 0;
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &::after {
+            content: "";
+            display: block;
+            width: 0.5rem;
+            height: 0.5rem;
+            background: var(--carousel-dot-color);
+            border-radius: var(--radius-full);
+            opacity: 0.6;
+            transition: opacity var(--transition-fast);
+        }
+
+        &:hover::after {
+            opacity: 1;
+        }
+
+        &[aria-current="true"]::after {
+            background: var(--carousel-dot-color-active);
+            opacity: 1;
+        }
+    }
+}
+
+// Wrapper for carousel with arrows (positioning context)
+.carousel-wrapper {
+    position: relative;
+    background: var(--carousel-bg);
+}
+
+// =============================================================================
+// HERO CAROUSEL
+// Replaces stencil/heroCarousel — slide content, images, CTA overlay
+// =============================================================================
+
+.heroCarousel {
+    position: relative;
+    margin-bottom: var(--space-6);
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.heroCarousel-slide {
+    position: relative;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.heroCarousel-image-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: 56.25vw;
+    max-height: 100vh;
+    transition: height 0.3s ease;
+
+    @media (min-width: 541px) {
+        max-height: 25rem;
+    }
+
+    @media (min-width: 801px) {
+        max-height: 37.5rem;
+    }
+}
+
+.heroCarousel-image {
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 0%;
+    width: 100%;
+
+    @media (min-width: 541px) {
+        object-position: 50% 50%;
+    }
+}
+
+.heroCarousel-slide.stretch {
+    .heroCarousel-image {
+        object-fit: cover;
+        object-position: 50% 50%;
+    }
+}
+
+.heroCarousel-slide.is-square-image-type .heroCarousel-image-wrapper {
+    height: 100vw;
+
+    @media (min-width: 541px) {
+        height: 56.25vw;
+    }
+}
+
+.heroCarousel-slide.is-vertical-image-type .heroCarousel-image-wrapper {
+    height: 110vw;
+
+    @media (min-width: 541px) {
+        height: 56.25vw;
+    }
+}
+
+.heroCarousel-content {
+    background-color: var(--color-overlay-light-strong);
+    padding: var(--space-3) var(--space-4) var(--space-5);
+    text-align: center;
+
+    @media (min-width: 541px) {
+        background-color: var(--color-overlay-light);
+        left: 0;
+        margin: 0 auto;
+        max-height: 80%;
+        overflow: auto;
+        padding: var(--space-5);
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 70%;
+
+        &.heroCarousel-content--empty {
+            background-color: transparent;
+            left: 50%;
+            overflow: visible;
+            padding: 0;
+            right: auto;
+            transform: translateX(-50%) translateY(-50%);
+            width: auto;
+        }
+    }
+}
+
+.heroCarousel-title {
+    color: var(--color-heading);
+    font-size: var(--font-size-base);
+    margin: 0;
+
+    @media (min-width: 801px) {
+        font-size: var(--font-size-3xl);
+    }
+}
+
+.heroCarousel-description {
+    color: var(--carousel-description-color);
+    font-size: var(--font-size-xs);
+    margin: 0;
+
+    @media (min-width: 541px) {
+        font-size: var(--font-size-sm);
+    }
+
+    @media (min-width: 801px) {
+        font-size: var(--font-size-base);
+    }
+}
+
+.heroCarousel-action {
+    margin: var(--space-4) 0 0;
+}
+
+// Play/pause button
+.carousel-play-pause-button {
+    position: absolute;
+    bottom: var(--space-3);
+    right: var(--space-3);
+    z-index: 2;
+    background: var(--carousel-play-bg);
+    border: 1px solid var(--carousel-play-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    color: var(--carousel-play-color);
+
+    &:hover {
+        color: var(--carousel-play-color-hover);
+    }
+}
+
+// =============================================================================
+// PRODUCT CAROUSEL
+// Replaces stencil/productCarousel — wrapper and section heading
+// =============================================================================
+
+.productCarousel {
+    margin-bottom: var(--space-6);
+    position: relative;
+}
+
+.productCarousel-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-heading);
+    text-align: center;
+    margin-bottom: var(--space-5);
+    color: var(--color-heading);
+}

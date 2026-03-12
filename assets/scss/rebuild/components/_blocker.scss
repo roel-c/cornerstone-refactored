@@ -1,0 +1,18 @@
+// =============================================================================
+// BLOCKER
+// Replaces stencil/blocker — overlay to prevent user interaction
+// =============================================================================
+
+.blocker {
+    background: var(--color-overlay);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 50;
+}
+
+.blocker-container {
+    position: relative;
+}

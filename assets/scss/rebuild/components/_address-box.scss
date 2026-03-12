@@ -1,0 +1,125 @@
+// =============================================================================
+// ADDRESS BOX
+// Replaces stencil/addressBox with CSS Grid
+// =============================================================================
+
+.addressList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    @media (min-width: 541px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1025px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.address {
+    width: 100%;
+}
+
+.panel--address {
+    font-size: var(--font-size-base);
+    position: relative;
+
+    .panel-body {
+        min-height: 15.625rem;
+        padding: var(--space-4);
+
+        @media (min-width: 541px) {
+            padding: var(--space-4) var(--space-4) 3.5rem;
+        }
+    }
+
+    .form-actions {
+        margin-bottom: calc(var(--space-2) * -1);
+        margin-top: var(--space-4);
+        text-align: left;
+
+        @media (min-width: 541px) {
+            bottom: var(--space-4);
+            position: absolute;
+            width: auto;
+        }
+
+        .button {
+            margin-bottom: var(--space-2);
+
+            + .button {
+                margin-left: 0;
+                margin-top: 0;
+
+                @media (min-width: 541px) {
+                    margin-left: var(--space-1);
+                }
+            }
+        }
+    }
+}
+
+.address-title {
+    margin: 0 0 var(--space-2);
+    text-transform: none;
+}
+
+.address-details {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+}
+
+.address-details--postal {
+    font-size: var(--font-size-sm);
+}
+
+.address-label,
+.address-description {
+    display: inline-block;
+    font-size: var(--font-size-base);
+    margin: 0;
+}
+
+.address-label {
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+.panel--newAddress {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+
+    &:hover {
+        .address-title {
+            color: var(--color-link-hover);
+        }
+    }
+
+    .panel-body {
+        background-color: transparent;
+        border: var(--border-width) solid var(--color-border);
+        display: block;
+    }
+
+    .address-title {
+        margin-bottom: 0;
+        transition: all 0.15s ease;
+    }
+}
+
+.address-addNew {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateX(-50%) translateY(-55%);
+}
+
+.address-symbol {
+    font-size: 3rem;
+    line-height: 1;
+}

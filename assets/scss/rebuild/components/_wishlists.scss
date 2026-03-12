@@ -1,0 +1,36 @@
+// =============================================================================
+// WISHLISTS
+// Replaces stencil/_wishlists.scss with design tokens
+// =============================================================================
+
+.wishlists-table {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: var(--container-max-width);
+}
+
+.wishlist-header {
+    display: none;
+    text-align: center;
+}
+
+.modal .wishlist-header {
+    display: block;
+}
+
+.wishlist-form {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 34.375rem;
+
+    .form-field {
+        width: 100%;
+    }
+}
+
+.share-wishlist {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 40.625rem;
+    text-align: center;
+}
